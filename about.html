@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — NexaWebs</title>
+  <meta name="description" content="Learn about NexaWebs — a passionate web design studio dedicated to building websites that grow businesses across India."/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .story-visual {
+      position: relative;
+    }
+    .story-img-card {
+      background: var(--black-3);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 4/3;
+      position: relative;
+      overflow: hidden;
+    }
+    .story-img-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 30%, rgba(201,168,76,0.15), transparent 60%),
+                  radial-gradient(ellipse at 70% 70%, rgba(123,94,167,0.15), transparent 60%);
+    }
+    .story-big-letter {
+      font-family: 'Playfair Display', serif;
+      font-size: 10rem;
+      font-weight: 900;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(201,168,76,0.3);
+      line-height: 1;
+      position: relative;
+      z-index: 1;
+    }
+    .story-badge {
+      position: absolute;
+      bottom: -16px;
+      right: -16px;
+      background: var(--gold);
+      color: var(--black);
+      border-radius: 50%;
+      width: 100px;
+      height: 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.75rem;
+      text-align: center;
+      line-height: 1.3;
+      box-shadow: 0 8px 30px rgba(201,168,76,0.4);
+    }
+    .story-badge strong { font-size: 1.4rem; font-family: 'Playfair Display',serif; }
+    @media(max-width:900px){
+      .story-grid { grid-template-columns: 1fr; }
+      .story-visual { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="page-loader">
+  <div class="loader-logo logo-shimmer">Nexa<span>Webs</span></div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+<div id="scroll-progress"></div>
+<div id="page-transition"></div>
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<a class="whatsapp-float" href="https://wa.me/919699353728" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="logo.png" alt="NexaWebs" style="height:55px; width:auto;">
+      <span class="nav-logo-text">Nexa<span class="gold">Webs</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a>
+      <a href="about.html">About</a><a href="pricing.html">Pricing</a><a href="contact.html">Contact</a>
+      <a href="contact.html" class="btn-quote">Get Quote</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="nav-mobile">
+  <a href="index.html">Home</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a>
+  <a href="about.html">About</a><a href="pricing.html">Pricing</a><a href="contact.html">Contact</a>
+  <a href="contact.html" class="btn-quote" style="width:fit-content">Get Quote</a>
+</div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span class="breadcrumb-sep">/</span>About</div>
+    <div class="section-tag anim-fade-up">Our Story</div>
+    <h1 class="anim-fade-up delay-1">Built on <span>Passion</span>,<br>Driven by <span>Results</span></h1>
+    <p class="anim-fade-up delay-2">We're not just a web design studio — we're growth partners who treat every client's business as our own.</p>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="section">
+  <div class="container">
+    <div class="story-grid">
+      <div class="anim-fade-left">
+        <div class="section-tag">The Beginning</div>
+        <h2 class="section-heading" style="margin-top:16px">Why We Started <span>NexaWebs</span></h2>
+        <p style="color:var(--white-70);line-height:1.8;margin-bottom:20px;font-size:1rem">I started NexaWebs because I saw too many incredible businesses being held back by poor, outdated, or non-existent websites. Great products and services deserve great digital presence — and most agencies charge a fortune while delivering mediocre results.</p>
+        <p style="color:var(--white-70);line-height:1.8;margin-bottom:20px;font-size:1rem">So I built NexaWebs around a simple promise: world-class websites at fair prices, delivered fast. Every site we build is treated with the same obsessive attention to detail — whether it's a ₹4,999 starter site or a ₹50,000 enterprise project.</p>
+        <p style="color:var(--white-70);line-height:1.8;font-size:1rem">We've had the privilege of working with entrepreneurs, consultants, retail brands, hospitality groups, and creative professionals across India. And every single project has made us better at what we do.</p>
+        <div style="display:flex;gap:40px;margin-top:36px">
+          <div><div class="stat-num" style="font-size:2rem"><span class="stat-count" data-target="50" data-suffix="+">0+</span></div><div class="stat-label">Projects</div></div>
+          <div><div class="stat-num" style="font-size:2rem"><span class="stat-count" data-target="3" data-suffix=" yrs">0 yrs</span></div><div class="stat-label">Experience</div></div>
+          <div><div class="stat-num" style="font-size:2rem">5 ★</div><div class="stat-label">Rated</div></div>
+        </div>
+      </div>
+      <div class="story-visual anim-fade-right">
+        <div class="story-img-card">
+          <div class="story-big-letter">N</div>
+          <div class="story-badge"><strong>50+</strong>Projects<br>Delivered</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center">
+      <div class="anim-fade-left">
+        <div class="section-tag">Expertise</div>
+        <h2 class="section-heading" style="margin-top:16px">Skills That <span>Deliver</span></h2>
+        <p style="color:var(--white-70);margin-bottom:40px;line-height:1.7">We bring together design sensibility, technical depth, and business strategy to build websites that actually move the needle for your business.</p>
+        <div>
+          <div class="skill-bar">
+            <div class="skill-header"><span class="skill-name">HTML & CSS</span><span class="skill-pct">95%</span></div>
+            <div class="skill-track"><div class="skill-fill" data-width="95%"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-header"><span class="skill-name">JavaScript & Animations</span><span class="skill-pct">90%</span></div>
+            <div class="skill-track"><div class="skill-fill" data-width="90%"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-header"><span class="skill-name">UI/UX Design</span><span class="skill-pct">88%</span></div>
+            <div class="skill-track"><div class="skill-fill" data-width="88%"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-header"><span class="skill-name">SEO & Performance</span><span class="skill-pct">80%</span></div>
+            <div class="skill-track"><div class="skill-fill" data-width="80%"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-header"><span class="skill-name">React & Modern Frameworks</span><span class="skill-pct">75%</span></div>
+            <div class="skill-track"><div class="skill-fill" data-width="75%"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="anim-fade-right">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="why-card"><div class="why-icon"><i class="fa-solid fa-chess-knight"></i></div><h4>Strategic Thinking</h4><p>Every design decision is rooted in your business goals, not just aesthetic preference.</p></div>
+          <div class="why-card"><div class="why-icon"><i class="fa-solid fa-bolt"></i></div><h4>Fast Execution</h4><p>We move with urgency. Most projects are delivered in 3–5 business days.</p></div>
+          <div class="why-card"><div class="why-icon"><i class="fa-solid fa-magnifying-glass"></i></div><h4>Detail Obsessed</h4><p>From pixel-perfect typography to micro-interactions — we sweat the small stuff.</p></div>
+          <div class="why-card"><div class="why-icon"><i class="fa-solid fa-chart-line"></i></div><h4>Results Focused</h4><p>We measure success by your growth metrics, not just design awards.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="text-center mb-60">
+      <div class="section-tag anim-fade-up">The Team</div>
+      <h2 class="section-heading anim-fade-up delay-1">The Person <span>Behind</span> NexaWebs</h2>
+    </div>
+    <div class="team-card anim-fade-up" style="max-width:680px;margin:0 auto">
+      <div class="team-avatar">T</div>
+      <div class="team-info">
+        <h3>Tanuj</h3>
+        <div class="team-role">Founder &amp; Lead Designer</div>
+        <p>With 3+ years of hands-on experience in web design and development, tanuj founded NexaWebs with a mission to make premium digital experiences accessible to every Indian business. He combines a designer's eye with a developer's precision — and a marketer's understanding of what makes businesses grow online.</p>
+        <div style="display:flex;gap:12px;margin-top:20px">
+          <a href="https://wa.me/919699353728" style="color:var(--gold);font-size:.85rem;font-weight:600"><i class="fa-brands fa-whatsapp"></i> WhatsApp →</a>
+          <a href="contact.html" style="color:var(--white-70);font-size:.85rem">Contact →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="text-center mb-60">
+      <div class="section-tag anim-fade-up">What We Stand For</div>
+      <h2 class="section-heading anim-fade-up delay-1">Our Core <span>Values</span></h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card anim-fade-up">
+        <div class="value-icon"><i class="fa-solid fa-gem"></i></div>
+        <h3>Uncompromising Quality</h3>
+        <p>We never ship anything we wouldn't be proud to show as our own work. Every line of code, every pixel of design is crafted to the highest possible standard. Your website represents your brand — we take that responsibility seriously.</p>
+      </div>
+      <div class="value-card anim-fade-up delay-1">
+        <div class="value-icon"><i class="fa-solid fa-bolt"></i></div>
+        <h3>Ruthless Speed</h3>
+        <p>Time is money — yours and ours. We've built our process to deliver exceptional results fast, without sacrificing quality. Most of our clients go from enquiry to live website within a single week. Because waiting is for other agencies.</p>
+      </div>
+      <div class="value-card anim-fade-up delay-2">
+        <div class="value-icon"><i class="fa-solid fa-headset"></i></div>
+        <h3>Genuine Support</h3>
+        <p>Our relationship doesn't end at launch. We're invested in your long-term success. You get a real person you can call, a team that responds quickly, and a partner who actually cares whether your business grows after we hand over the keys.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="cta-banner anim-fade-up">
+      <h2>Let's Build Something <span class="text-gold">Remarkable</span></h2>
+      <p>You bring the vision. We'll bring the craft, the code, and the commitment to making it real.</p>
+      <div class="cta-actions">
+        <a href="contact.html" class="btn-primary">Work With Us ↗</a>
+        <a href="portfolio.html" class="btn-secondary">See Our Work</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><img src="logo.png" alt="NexaWebs" style="height:40px; width:auto;"></a>
+        <p>We build websites that don't just look good — they work hard for your business every single day.</p>
+        <div class="footer-socials"><a href="#">in</a><a href="#">𝕏</a><a href="https://wa.me/919699353728">W</a></div>
+      </div>
+      <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="portfolio.html">Our Work</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">Business Websites</a></li><li><a href="services.html">E-Commerce</a></li><li><a href="services.html">Landing Pages</a></li><li><a href="services.html">Portfolio Sites</a></li><li><a href="services.html">SEO</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4>
+        <div class="footer-contact-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14z"/></svg><span><a href="tel:+919699353728">+91 9699353728</a></span></div>
+        <div class="footer-contact-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>India — Serving Clients Nationwide</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 NexaWebs. All rights reserved.</span><span>Designed with ♥ in India</span></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

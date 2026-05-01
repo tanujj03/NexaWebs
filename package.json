@@ -1,0 +1,22 @@
+{
+  "name": "nexawebs",
+  "version": "1.0.0",
+  "description": "NexaWebs portfolio website + contact form backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.6.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "nodemailer": "^8.0.7",
+    "three": "^0.184.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

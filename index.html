@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NexaWebs — Premium Web Design Agency</title>
+  <meta name="description" content="NexaWebs builds luxury websites that convert visitors into clients. Premium web design, e-commerce, and SEO solutions."/>
+  <link rel="stylesheet" href="style.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    /* ── HOME-SPECIFIC ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 140px 0 100px;
+      background: radial-gradient(ellipse 70% 60% at 70% 40%, rgba(123,94,167,0.18), transparent),
+                  radial-gradient(ellipse 50% 50% at 20% 80%, rgba(201,168,76,0.08), transparent);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.3);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+    }
+    .hero-tag span { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; display: inline-block; animation: pulse 2s ease infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+    .hero-headline {
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      line-height: 1.12;
+      margin-bottom: 24px;
+      font-weight: 900;
+    }
+    .hero-headline .word { display: inline-block; margin-right: 0.25em; }
+    .hero-headline .text-gold { color: var(--gold); }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--white-70);
+      line-height: 1.75;
+      margin-bottom: 40px;
+      max-width: 480px;
+    }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 52px; }
+    .hero-social-proof {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .hero-avatars {
+      display: flex;
+    }
+    .hero-avatars div {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--black);
+      margin-right: -10px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .hero-social-text { font-size: 0.82rem; color: var(--white-70); }
+    .hero-social-text strong { color: var(--white); }
+
+    /* Mockup */
+    .hero-mockup-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    #hero-mockup {
+      width: 100%;
+      max-width: 520px;
+      filter: drop-shadow(0 40px 80px rgba(201,168,76,0.2)) drop-shadow(0 0 60px rgba(123,94,167,0.2));
+    }
+    .mockup-browser {
+      background: var(--black-3);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    }
+    .mockup-bar {
+      background: var(--black-4);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .mockup-dots { display: flex; gap: 6px; }
+    .mockup-dots span { width: 10px; height: 10px; border-radius: 50%; }
+    .mockup-dots span:nth-child(1){ background: #ff5f57; }
+    .mockup-dots span:nth-child(2){ background: #febb2c; }
+    .mockup-dots span:nth-child(3){ background: #29c841; }
+    .mockup-url {
+      flex: 1;
+      background: var(--black-3);
+      border: 1px solid var(--glass-border);
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 0.72rem;
+      color: var(--white-30);
+      font-family: monospace;
+    }
+    .mockup-body { padding: 24px; }
+    .mockup-nav-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .mockup-logo-block { display: flex; align-items: center; gap: 8px; }
+    .mockup-logo-sq { width: 20px; height: 20px; background: var(--gold); border-radius: 4px; }
+    .mockup-logo-text { width: 60px; height: 8px; background: var(--white-30); border-radius: 4px; }
+    .mockup-nav-links { display: flex; gap: 12px; }
+    .mockup-nav-links span { width: 30px; height: 6px; background: var(--white-10); border-radius: 3px; }
+    .mockup-hero-area {
+      background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(123,94,167,0.12));
+      border-radius: 10px;
+      padding: 28px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .mockup-h1 { width: 70%; height: 14px; background: var(--white-70); border-radius: 4px; margin: 0 auto 10px; }
+    .mockup-h1-2 { width: 50%; height: 14px; background: var(--white-70); border-radius: 4px; margin: 0 auto 10px; }
+    .mockup-p { width: 80%; height: 7px; background: var(--white-30); border-radius: 3px; margin: 0 auto 6px; }
+    .mockup-cta { width: 100px; height: 24px; background: var(--gold); border-radius: 50px; margin: 16px auto 0; }
+    .mockup-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+    .mockup-card { background: var(--black-4); border-radius: 8px; padding: 12px; }
+    .mockup-card-icon { width: 24px; height: 24px; background: rgba(201,168,76,0.3); border-radius: 6px; margin-bottom: 8px; }
+    .mockup-card-line { height: 6px; background: var(--white-10); border-radius: 3px; margin-bottom: 5px; }
+    .mockup-card-line-sm { height: 6px; width: 60%; background: var(--white-10); border-radius: 3px; }
+
+    /* Scroll badge */
+    .hero-scroll {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--white-30);
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: scrollBounce 2s ease infinite;
+    }
+    .hero-scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+    @keyframes scrollBounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+    /* Featured work */
+    .feat-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .feat-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--black-3);
+      border: 1px solid var(--glass-border);
+      transition: var(--transition);
+    }
+    .feat-card:hover { transform: translateY(-6px); border-color: var(--gold-glow); }
+    .feat-img {
+      height: 200px;
+      position: relative;
+      overflow: hidden;
+    }
+    .feat-img-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.5s ease;
+    }
+    .feat-card:hover .feat-img-bg { transform: scale(1.06); }
+    .feat-info { padding: 24px; }
+    .feat-info h4 { font-size: 1.05rem; margin-bottom: 6px; }
+    .feat-info p { font-size: 0.85rem; color: var(--white-70); margin-bottom: 16px; }
+    .feat-tag {
+      display: inline-block;
+      background: rgba(201,168,76,0.1);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 50px;
+    }
+
+    @media(max-width:900px){
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-mockup-wrap { display: none; }
+      .feat-grid { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Loader -->
+<div id="page-loader">
+  <div class="loader-logo logo-shimmer">Nexa<span>Webs</span></div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- Scroll progress -->
+<div id="scroll-progress"></div>
+
+<!-- Page transition -->
+<div id="page-transition"></div>
+
+<!-- Cursor -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- WhatsApp -->
+<a class="whatsapp-float" href="https://wa.me/919699353728" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="logo.png" alt="NexaWebs" style="height:55px; width:auto;">
+      <span class="nav-logo-text">Nexa<span class="gold">Webs</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="about.html">About</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="contact.html">Contact</a>
+      <a href="contact.html" class="btn-quote">Get Quote</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="nav-mobile">
+  <a href="index.html">Home</a>
+  <a href="services.html">Services</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="about.html">About</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html" class="btn-quote" style="width:fit-content">Get Quote</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-tag"><span></span>Premium Web Design Agency</div>
+        <h1 class="hero-headline">
+          <span class="word hero-word">We</span>
+          <span class="word hero-word">Build</span>
+          <span class="word hero-word">Websites</span>
+          <span class="word hero-word text-gold">That</span>
+          <span class="word hero-word text-gold">Sell.</span>
+        </h1>
+        <p class="hero-sub hero-sub-anim">Premium web design for businesses that refuse to settle. Stunning design meets conversion-focused strategy — built to grow your revenue.</p>
+        <div class="hero-btns hero-sub-anim">
+          <a href="portfolio.html" class="btn-primary">See Our Work ↗</a>
+          <a href="contact.html" class="btn-secondary">Get a Free Quote</a>
+        </div>
+        <div class="hero-social-proof hero-sub-anim">
+          <div class="hero-avatars">
+            <div>R</div><div>P</div><div>S</div><div>A</div>
+          </div>
+          <p class="hero-social-text"><strong>50+ happy clients</strong><br>all across India &amp; beyond</p>
+        </div>
+      </div>
+      <div class="hero-mockup-wrap">
+        <div id="hero-mockup">
+          <div class="mockup-browser">
+            <div class="mockup-bar">
+              <div class="mockup-dots"><span></span><span></span><span></span></div>
+              <div class="mockup-url">nexawebs.in/demo-client</div>
+            </div>
+            <div class="mockup-body">
+              <div class="mockup-nav-bar">
+                <div class="mockup-logo-block"><div class="mockup-logo-sq"></div><div class="mockup-logo-text"></div></div>
+                <div class="mockup-nav-links"><span></span><span></span><span></span></div>
+              </div>
+              <div class="mockup-hero-area">
+                <div class="mockup-h1"></div>
+                <div class="mockup-h1-2"></div>
+                <div class="mockup-p"></div>
+                <div class="mockup-p"></div>
+                <div class="mockup-cta"></div>
+              </div>
+              <div class="mockup-cards">
+                <div class="mockup-card"><div class="mockup-card-icon"></div><div class="mockup-card-line"></div><div class="mockup-card-line-sm"></div></div>
+                <div class="mockup-card"><div class="mockup-card-icon"></div><div class="mockup-card-line"></div><div class="mockup-card-line-sm"></div></div>
+                <div class="mockup-card"><div class="mockup-card-icon"></div><div class="mockup-card-line"></div><div class="mockup-card-line-sm"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="hero-scroll-line"></div>Scroll</div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item anim-fade-up">
+        <div class="stat-num"><span class="stat-count" data-target="50" data-suffix="+">0+</span></div>
+        <div class="stat-label">Projects Delivered</div>
+      </div>
+      <div class="stat-item anim-fade-up delay-1">
+        <div class="stat-num"><span class="stat-count" data-target="100" data-suffix="%">0%</span></div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+      <div class="stat-item anim-fade-up delay-2">
+        <div class="stat-num"><span class="stat-count" data-target="3" data-suffix=" Days">0 Days</span></div>
+        <div class="stat-label">Average Delivery</div>
+      </div>
+      <div class="stat-item anim-fade-up delay-3">
+        <div class="stat-num">5 ★</div>
+        <div class="stat-label">Google Rated</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES PREVIEW -->
+<section class="section">
+  <div class="container">
+    <div class="text-center mb-60">
+      <div class="section-tag anim-fade-up">What We Do</div>
+      <h2 class="section-heading anim-fade-up delay-1">Services Built for <span>Results</span></h2>
+      <p class="section-sub anim-fade-up delay-2" style="margin:0 auto">Every website we build is designed with one goal in mind — to make your business grow.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card anim-fade-up" data-tilt data-tilt-max="8">
+        <div class="service-icon"><i class="fas fa-briefcase"></i></div>
+        <h3>Business Websites</h3>
+        <p>Professional, high-converting websites that establish your brand and attract the right clients — built fast and built to last.</p>
+        <a href="services.html" class="service-link">Learn More →</a>
+      </div>
+      <div class="service-card anim-fade-up delay-1" data-tilt data-tilt-max="8">
+        <div class="service-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+        <h3>E-Commerce Stores</h3>
+        <p>Beautiful online stores with smooth checkout flows, product pages that sell, and backend you can manage yourself with ease.</p>
+        <a href="services.html" class="service-link">Learn More →</a>
+      </div>
+      <div class="service-card anim-fade-up delay-2" data-tilt data-tilt-max="8">
+        <div class="service-icon"><i class="fa-solid fa-paper-plane"></i></div>
+        <h3>Landing Pages</h3>
+        <p>Laser-focused landing pages engineered to convert. A/B tested layouts, persuasive copy, and blazing-fast load times.</p>
+        <a href="services.html" class="service-link">Learn More →</a>
+      </div>
+    </div>
+    <div class="text-center mt-40">
+      <a href="services.html" class="btn-secondary">View All Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PORTFOLIO -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="text-center mb-60">
+      <div class="section-tag anim-fade-up">Our Work</div>
+      <h2 class="section-heading anim-fade-up delay-1">Projects That <span>Speak</span> for Us</h2>
+      <p class="section-sub anim-fade-up delay-2" style="margin:0 auto">A glimpse of the websites we've crafted for real businesses across India.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card anim-fade-up">
+        <div class="feat-img">
+          <div class="feat-img-bg" style="background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);"></div>
+        </div>
+        <div class="feat-info">
+          <div class="feat-tag">E-Commerce</div>
+          <h4>LuxeWear Fashion Store</h4>
+          <p>A fully responsive clothing store with WhatsApp checkout, custom filters, and 3x conversion improvements.</p>
+          <a href="portfolio.html" class="service-link">View Project →</a>
+        </div>
+      </div>
+      <div class="feat-card anim-fade-up delay-1">
+        <div class="feat-img">
+          <div class="feat-img-bg" style="background:linear-gradient(135deg,#0a2a1a,#0d3b23,#155235);"></div>
+        </div>
+        <div class="feat-info">
+          <div class="feat-tag">Business</div>
+          <h4>GreenLeaf Consultancy</h4>
+          <p>A sleek corporate site for a finance consultancy. Lead gen form integration brought 40+ qualified leads in month one.</p>
+          <a href="portfolio.html" class="service-link">View Project →</a>
+        </div>
+      </div>
+      <div class="feat-card anim-fade-up delay-2">
+        <div class="feat-img">
+          <div class="feat-img-bg" style="background:linear-gradient(135deg,#1a0a0a,#2d1515,#4a1818);"></div>
+        </div>
+        <div class="feat-info">
+          <div class="feat-tag">Landing Page</div>
+          <h4>RealEstate Pro Launch</h4>
+          <p>A bold launch landing page for a real estate platform. Smooth animations, strong CTA hierarchy, and mobile-first build.</p>
+          <a href="portfolio.html" class="service-link">View Project →</a>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-40">
+      <a href="portfolio.html" class="btn-secondary">View Full Portfolio</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="text-center mb-60">
+      <div class="section-tag anim-fade-up">Client Praise</div>
+      <h2 class="section-heading anim-fade-up delay-1">What Our <span>Clients</span> Say</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card anim-fade-up">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"NexaWebs transformed my clothing brand's online presence completely. The site is stunning, loads in under 2 seconds, and my sales doubled within the first month. Worth every rupee."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">R</div>
+          <div class="testimonial-author-info">
+            <h5>Riya Sharma</h5>
+            <span>Founder, LuxeWear — Mumbai</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card anim-fade-up delay-1">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Honestly, I was skeptical at first. But the team delivered a world-class website in just 4 days. The animations, the design, the mobile experience — all flawless. My clients are genuinely impressed."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">A</div>
+          <div class="testimonial-author-info">
+            <h5>Arjun Mehta</h5>
+            <span>CEO, GreenLeaf Consultancy — Delhi</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card anim-fade-up delay-2">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"The landing page NexaWebs built for our property launch generated 60+ qualified inquiries in the first week. The ROI speaks for itself. I'll never go anywhere else for web work."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">P</div>
+          <div class="testimonial-author-info">
+            <h5>Priya Nair</h5>
+            <span>Marketing Head, RealEstate Pro — Bangalore</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="cta-banner anim-fade-up">
+      <h2>Ready to <span class="text-gold">Grow Your Business?</span></h2>
+      <p>Let's build something remarkable together. Your dream website is one conversation away.</p>
+      <div class="cta-actions">
+        <a href="contact.html" class="btn-primary">Get a Free Quote ↗</a>
+        <a href="https://wa.me/919699353728" class="btn-secondary" target="_blank"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <img src="logo.png" alt="NexaWebs" style="height:40px; width:auto;">
+        </a>
+        <p>We build websites that don't just look good — they work hard for your business every single day.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Instagram">in</a>
+          <a href="#" aria-label="Twitter">𝕏</a>
+          <a href="https://wa.me/919699353728" aria-label="WhatsApp">W</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="portfolio.html">Our Work</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html">Business Websites</a></li>
+          <li><a href="services.html">E-Commerce Stores</a></li>
+          <li><a href="services.html">Landing Pages</a></li>
+          <li><a href="services.html">Portfolio Sites</a></li>
+          <li><a href="services.html">SEO Optimization</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14z"/></svg>
+          <span><a href="tel:+919699353728">+91 9699353728</a></span>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>India (Remote — Serving Clients Nationwide)</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span><a href="contact.html">Send us a message</a></span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 NexaWebs. All rights reserved.</span>
+      <span>Designed with ♥ in India</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

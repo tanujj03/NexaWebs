@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio — NexaWebs</title>
+  <meta name="description" content="Explore NexaWebs' portfolio of luxury websites, e-commerce stores, and landing pages built for real businesses."/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .portfolio-card { transition: opacity 0.4s ease, transform 0.4s ease; }
+    .portfolio-card-inner { position: relative; min-height: 260px; }
+    .portfolio-front { transition: transform 0.2s ease; }
+  </style>
+</head>
+<body>
+
+<div id="page-loader">
+  <div class="loader-logo logo-shimmer">Nexa<span>Webs</span></div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+<div id="scroll-progress"></div>
+<div id="page-transition"></div>
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<a class="whatsapp-float" href="https://wa.me/919699353728" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="logo.png" alt="NexaWebs" style="height:55px; width:auto;">
+      <span class="nav-logo-text">Nexa<span class="gold">Webs</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a>
+      <a href="about.html">About</a><a href="pricing.html">Pricing</a><a href="contact.html">Contact</a>
+      <a href="contact.html" class="btn-quote">Get Quote</a>
+    </div>
+    <button class="nav-hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="nav-mobile">
+  <a href="index.html">Home</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a>
+  <a href="about.html">About</a><a href="pricing.html">Pricing</a><a href="contact.html">Contact</a>
+  <a href="contact.html" class="btn-quote" style="width:fit-content">Get Quote</a>
+</div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span class="breadcrumb-sep">/</span>Portfolio</div>
+    <div class="section-tag anim-fade-up">Our Work</div>
+    <h1 class="anim-fade-up delay-1">Projects That <span>Define</span> Excellence</h1>
+    <p class="anim-fade-up delay-2">Hover any card to see what we built and why it works. Each project is a story of strategy, design, and results.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <!-- Filter -->
+    <div class="filter-bar anim-fade-up">
+      <button class="filter-btn active" data-filter="all">All Projects</button>
+      <button class="filter-btn" data-filter="business">Business</button>
+      <button class="filter-btn" data-filter="ecommerce">E-Commerce</button>
+      <button class="filter-btn" data-filter="landing">Landing Page</button>
+      <button class="filter-btn" data-filter="portfolio">Portfolio</button>
+    </div>
+
+    <div class="portfolio-grid">
+
+      <!-- 1 -->
+      <div class="portfolio-card anim-fade-up" data-category="ecommerce">
+        <div class="portfolio-card-inner">
+          <div class="portfolio-front">
+            <div class="portfolio-img" style="background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460)">
+              <div class="portfolio-img-bg" style="background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460)"></div>
+              <div class="portfolio-front-info">
+                <div class="portfolio-cat">E-Commerce</div>
+                <h4>LuxeWear Fashion Store</h4>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-back">
+            <h4>LuxeWear Fashion</h4>
+            <p>A premium clothing e-commerce store with custom product filters, WhatsApp checkout, and a wishlist system. Conversion rate improved by 3x post-launch.</p>
+            <span class="feat-tag">E-Commerce</span>
+            <a href="contact.html" class="btn-primary" style="margin-top:8px;padding:10px 24px;font-size:.85rem">Request Similar ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="portfolio-card anim-fade-up delay-1" data-category="business">
+        <div class="portfolio-card-inner">
+          <div class="portfolio-front">
+            <div class="portfolio-img">
+              <div class="portfolio-img-bg" style="background:linear-gradient(135deg,#0a2a1a,#0d3b23,#155235)"></div>
+              <div class="portfolio-front-info">
+                <div class="portfolio-cat">Business</div>
+                <h4>GreenLeaf Consultancy</h4>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-back">
+            <h4>GreenLeaf Consultancy</h4>
+            <p>Corporate website for a financial consultancy firm. Integrated lead-gen forms delivered 40+ qualified leads in the first month after launch.</p>
+            <span class="feat-tag">Business</span>
+            <a href="contact.html" class="btn-primary" style="margin-top:8px;padding:10px 24px;font-size:.85rem">Request Similar ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="portfolio-card anim-fade-up delay-2" data-category="landing">
+        <div class="portfolio-card-inner">
+          <div class="portfolio-front">
+            <div class="portfolio-img">
+              <div class="portfolio-img-bg" style="background:linear-gradient(135deg,#1a0a0a,#2d1515,#4a1818)"></div>
+              <div class="portfolio-front-info">
+                <div class="portfolio-cat">Landing Page</div>
+                <h4>RealEstate Pro Launch</h4>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-back">
+            <h4>RealEstate Pro</h4>
+            <p>Bold launch page for a real estate platform. Strong CTA hierarchy and animated sections generated 60+ property inquiries in week one.</p>
+            <span class="feat-tag">Landing Page</span>
+            <a href="contact.html" class="btn-primary" style="margin-top:8px;padding:10px 24px;font-size:.85rem">Request Similar ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="portfolio-card anim-fade-up" data-category="portfolio">
+        <div class="portfolio-card-inner">
+          <div class="portfolio-front">
+            <div class="portfolio-img">
+              <div class="portfolio-img-bg" style="background:linear-gradient(135deg,#1a0a2a,#2d1550,#4a1878)"></div>
+              <div class="portfolio-front-info">
+                <div class="portfolio-cat">Portfolio</div>
+                <h4>Aryan Kapoor Photography</h4>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-back">
+            <h4>Aryan Kapoor Photography</h4>
+            <p>A stunning visual portfolio for a wedding photographer. Full-screen gallery, lazy loading images, and an inquiry form that tripled booking enquiries.</p>
+            <span class="feat-tag">Portfolio</span>
+            <a href="contact.html" class="btn-primary" style="margin-top:8px;padding:10px 24px;font-size:.85rem">Request Similar ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="portfolio-card anim-fade-up delay-1" data-category="ecommerce">
+        <div class="portfolio-card-inner">
+          <div class="portfolio-front">
+            <div class="portfolio-img">
+              <div class="portfolio-img-bg" style="background:linear-gradient(135deg,#0a1a2a,#0d2a3b,#154552)"></div>
+              <div class="portfolio-front-info">
+                <div class="portfolio-cat">E-Commerce</div>
+                <h4>OrganicBliss Health Store</h4>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-back">
+            <h4>OrganicBliss</h4>
+            <p>A wellness e-commerce brand selling organic supplements. Clean, trust-building design with subscription bundles, reviews, and Razorpay payment integration.</p>
+            <span class="feat-tag">E-Commerce</span>
+            <a href="contact.html" class="btn-primary" style="margin-top:8px;padding:10px 24px;font-size:.85rem">Request Similar ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="portfolio-card anim-fade-up delay-2" data-category="business">
+        <div class="portfolio-card-inner">
+          <div class="portfolio-front">
+            <div class="portfolio-img">
+              <div class="portfolio-img-bg" style="background:linear-gradient(135deg,#1a1500,#2a2200,#403300)"></div>
+              <div class="portfolio-front-info">
+                <div class="portfolio-cat">Business</div>
+                <h4>Vertex Legal Associates</h4>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-back">
+            <h4>Vertex Legal Associates</h4>
+            <p>Authority-building website for a law firm. Case studies, practice area pages, and attorney profiles positioned the firm as a top-tier legal authority online.</p>
+            <span class="feat-tag">Business</span>
+            <a href="contact.html" class="btn-primary" style="margin-top:8px;padding:10px 24px;font-size:.85rem">Request Similar ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="portfolio-card anim-fade-up" data-category="landing">
+        <div class="portfolio-card-inner">
+          <div class="portfolio-front">
+            <div class="portfolio-img">
+              <div class="portfolio-img-bg" style="background:linear-gradient(135deg,#001a0a,#002a14,#00401e)"></div>
+              <div class="portfolio-front-info">
+                <div class="portfolio-cat">Landing Page</div>
+                <h4>FitLife App Launch</h4>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-back">
+            <h4>FitLife App</h4>
+            <p>A feature-rich app launch page with animated mockups, social proof sections, and a countdown timer. Generated 1,200+ pre-launch sign-ups in 10 days.</p>
+            <span class="feat-tag">Landing Page</span>
+            <a href="contact.html" class="btn-primary" style="margin-top:8px;padding:10px 24px;font-size:.85rem">Request Similar ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="portfolio-card anim-fade-up delay-1" data-category="portfolio">
+        <div class="portfolio-card-inner">
+          <div class="portfolio-front">
+            <div class="portfolio-img">
+              <div class="portfolio-img-bg" style="background:linear-gradient(135deg,#1a001a,#2a002a,#400040)"></div>
+              <div class="portfolio-front-info">
+                <div class="portfolio-cat">Portfolio</div>
+                <h4>Meera Designs Studio</h4>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-back">
+            <h4>Meera Designs Studio</h4>
+            <p>Minimal, editorial portfolio for a UI/UX designer. Case study pages, animated project reveals, and a Figma-inspired aesthetic that impressed top tech recruiters.</p>
+            <span class="feat-tag">Portfolio</span>
+            <a href="contact.html" class="btn-primary" style="margin-top:8px;padding:10px 24px;font-size:.85rem">Request Similar ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9 -->
+      <div class="portfolio-card anim-fade-up delay-2" data-category="business">
+        <div class="portfolio-card-inner">
+          <div class="portfolio-front">
+            <div class="portfolio-img">
+              <div class="portfolio-img-bg" style="background:linear-gradient(135deg,#001a1a,#002a2a,#004040)"></div>
+              <div class="portfolio-front-info">
+                <div class="portfolio-cat">Business</div>
+                <h4>SkyView Hospitality Group</h4>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-back">
+            <h4>SkyView Hospitality</h4>
+            <p>Luxury hotel group website with online booking integration, virtual room tours, and a fine dining reservation system. Direct bookings up 55% post-launch.</p>
+            <span class="feat-tag">Business</span>
+            <a href="contact.html" class="btn-primary" style="margin-top:8px;padding:10px 24px;font-size:.85rem">Request Similar ↗</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="cta-banner anim-fade-up">
+      <h2>Your Project Could Be <span class="text-gold">Next</span></h2>
+      <p>Every great website starts with a conversation. Let's talk about yours.</p>
+      <div class="cta-actions">
+        <a href="contact.html" class="btn-primary">Start Your Project ↗</a>
+        <a href="pricing.html" class="btn-secondary">See Pricing</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <img src="logo.png" alt="NexaWebs" style="height:40px; width:auto;">
+        </a>
+        <p>We build websites that don't just look good — they work hard for your business every single day.</p>
+        <div class="footer-socials"><a href="#">in</a><a href="#">𝕏</a><a href="https://wa.me/919699353728">W</a></div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="portfolio.html">Our Work</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="contact.html">Contact</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul><li><a href="services.html">Business Websites</a></li><li><a href="services.html">E-Commerce</a></li><li><a href="services.html">Landing Pages</a></li><li><a href="services.html">Portfolio Sites</a></li><li><a href="services.html">SEO</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14z"/></svg><span><a href="tel:+919699353728">+91 9699353728</a></span></div>
+        <div class="footer-contact-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>India — Serving Clients Nationwide</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 NexaWebs. All rights reserved.</span><span>Designed with ♥ in India</span></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
